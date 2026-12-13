@@ -2,6 +2,32 @@ import Foundation
 import Publish
 import Plot
 
+extension Node where Context == HTML.AnchorContext {
+    static func piecesOfLightIcon() -> Node {
+        .picture(
+            .class("responsive-picture"),
+            .source(
+                .attribute(named: "type", value: "image/webp"),
+                .srcset(
+                    "/images/apps/pieces-of-light-icon-480.webp 480w, " +
+                    "/images/apps/pieces-of-light-icon-1024.webp 1024w"
+                ),
+                .attribute(named: "sizes", value: "(max-width: 385px) 70vw, (max-width: 720px) 270px, (max-width: 1235px) 34vw, 420px")
+            ),
+            .img(
+                .src("/images/apps/pieces-of-light-icon.jpg"),
+                .width(840),
+                .height(840),
+                .alt("Preview Pieces of Light"),
+                .attribute(named: "loading", value: "eager"),
+                .attribute(named: "decoding", value: "async"),
+                .attribute(named: "fetchpriority", value: "high")
+            )
+        )
+    }
+
+}
+
 extension Node where Context == HTML.BodyContext {
     static func whoYaIcon(sizes: String, eager: Bool) -> Node {
         .picture(
@@ -72,6 +98,7 @@ extension Theme where Site == JZDPublish {
                 sortedBy: \.date,
                 order: .descending
             ).prefix(3))
+            let piecesOfLightURL = "https://piecesoflight.app/"
 
             return .page(for: context, location: index, body:
                 .body(
@@ -91,18 +118,44 @@ extension Theme where Site == JZDPublish {
                                     .text("Explore the apps")
                                 )
                             ),
-                            .div(
+                            .a(
                                 .class("home-hero-art"),
-                                .noahWeatherIcon(
-                                    sizes: "(max-width: 385px) 70vw, (max-width: 720px) 270px, (max-width: 1235px) 34vw, 420px",
-                                    eager: true
-                                )
+                                .href(piecesOfLightURL),
+                                .target(.blank),
+                                .piecesOfLightIcon()
                             )
                         ),
                         .section(
                             .id("apps"),
                             .class("apps"),
                             .div(.class("section-heading"), .h2("The apps")),
+                            .article(
+                                .class("app-feature app-feature-light"),
+                                .img(
+                                    .class("light-puzzle"),
+                                    .src("/images/apps/pieces-of-light-preview.jpg"),
+                                    .width(1920),
+                                    .height(1080),
+                                    .alt("Gold-edged puzzle pieces form a painting of Christ walking on water."),
+                                    .attribute(named: "decoding", value: "async"),
+                                    .attribute(named: "loading", value: "lazy")
+                                ),
+                                .div(
+                                    .class("app-copy"),
+                                    .span(.class("light-status"), .text("Coming soon")),
+                                    .h3(.text("Pieces "), .em("of"), .text(" Light")),
+                                    .p("Fit gold-edged pieces together to recreate a scene from the Bible. Each painting you finish reveals a passage of Scripture."),
+                                    .div(
+                                        .class("app-actions"),
+                                        .a(
+                                            .class("button"),
+                                            .href(piecesOfLightURL),
+                                            .target(.blank),
+                                            .text("Preview Pieces of Light ↗")
+                                        )
+                                    )
+                                )
+                            ),
                             .article(
                                 .class("app-feature app-feature-noah"),
                                 .div(

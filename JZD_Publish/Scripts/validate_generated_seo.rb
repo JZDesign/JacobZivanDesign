@@ -149,13 +149,15 @@ if home_path.file?
   images = home.scan(/<img\b.*?\/>/)
   sources = home.scan(/<source\b.*?\/>/)
 
-  errors << "homepage contains #{images.length} images; expected 5" unless images.length == 5
+  errors << "homepage contains #{images.length} images; expected 6" unless images.length == 6
+  errors << "homepage should feature Pieces of Light first" unless images.first&.include?("pieces-of-light-icon") && home.scan(/<article class="app-feature [^"]+"/).first&.include?("app-feature-light")
+  errors << "Pieces of Light preview link is missing" unless home.include?('href="https://piecesoflight.app/"')
   images.each do |image|
     errors << "homepage image is missing intrinsic dimensions: #{image}" unless image.match?(/\bwidth="\d+"/) && image.match?(/\bheight="\d+"/)
     errors << "homepage image is missing async decoding: #{image}" unless image.include?("decoding=\"async\"")
   end
 
-  errors << "homepage should lazy-load exactly 4 below-fold images" unless images.count { |image| image.include?("loading=\"lazy\"") } == 4
+  errors << "homepage should lazy-load all below-fold images" unless images.drop(1).all? { |image| image.include?("loading=\"lazy\"") }
   errors << "homepage hero should be the only eager image" unless images.count { |image| image.include?("loading=\"eager\"") } == 1
   errors << "homepage hero should be the only high-priority image" unless images.count { |image| image.include?("fetchpriority=\"high\"") } == 1
   errors << "homepage should contain 3 responsive WebP sources" unless sources.length == 3 && sources.all? { |source| source.include?("type=\"image/webp\"") && source.include?("srcset=") && source.include?("sizes=") }
@@ -166,6 +168,9 @@ end
 
 app_image_root = site_root.join("Resources", "images", "apps")
 expected_webp_files = %w[
+  pieces-of-light-icon-480.webp
+  pieces-of-light-icon-1024.webp
+  pieces-of-light-fragments.webp
   whoya-icon-320.webp
   whoya-icon-640.webp
   whoya-icon-1024.webp
