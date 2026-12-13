@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Publish
 import Plot
@@ -99,8 +100,10 @@ extension Theme where Site == JZDPublish {
                 order: .descending
             ).prefix(3))
             let piecesOfLightURL = "https://piecesoflight.app/"
+            let css = try context.file(at: "Resources/stylesheets/styles.css").read()
+            let cssVersion = SHA256.hash(data: css).prefix(6).map { String(format: "%02x", $0) }.joined()
 
-            return .page(for: context, location: index, body:
+            return .page(for: context, location: index, stylesheetPaths: [Path("/styles.css?v=\(cssVersion)")], body:
                 .body(
                     .comment("INDEX HTML"),
                     .header(for: context, selectedSection: nil),

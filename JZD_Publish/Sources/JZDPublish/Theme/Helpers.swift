@@ -7,6 +7,7 @@ extension HTML {
         for context: PublishingContext<T>,
         location: Location,
         additionalMetaData: [Node<HTML.HeadContext>] = [],
+        stylesheetPaths: [Path] = ["/styles.css"],
         body: Node<HTML.DocumentContext>
     ) -> HTML {
         HTML(
@@ -14,7 +15,8 @@ extension HTML {
             .headWithAddedMetaData(
                 for: location,
                 on: context.site,
-                metaData: [JZDPublish.ItemMetadata.xHandle] + additionalMetaData
+                metaData: [JZDPublish.ItemMetadata.xHandle] + additionalMetaData,
+                stylesheetPaths: stylesheetPaths
             ),
             body
         )
@@ -78,7 +80,7 @@ extension Node where Context == HTML.DocumentContext {
         on site: T,
         metaData: [Node<HTML.HeadContext>],
         titleSeparator: String = " | ",
-        stylesheetPaths: [Path] = ["/styles.css"],
+        stylesheetPaths: [Path],
         rssFeedPath: Path? = .defaultForRSSFeed,
         rssFeedTitle: String? = nil
     ) -> Node {
