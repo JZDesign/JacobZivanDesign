@@ -139,7 +139,7 @@ extension Theme where Site == JZDPublish {
                                     .src("/images/apps/pieces-of-light-preview.jpg"),
                                     .width(1920),
                                     .height(1080),
-                                    .alt("Gold-edged puzzle pieces form a painting of Christ walking on water."),
+                                    .alt("Puzzle pieces form a painting of Christ walking on water."),
                                     .attribute(named: "decoding", value: "async"),
                                     .attribute(named: "loading", value: "lazy")
                                 ),
@@ -147,14 +147,14 @@ extension Theme where Site == JZDPublish {
                                     .class("app-copy"),
                                     .span(.class("light-status"), .text("Coming soon")),
                                     .h3(.text("Pieces "), .em("of"), .text(" Light")),
-                                    .p("Fit gold-edged pieces together to recreate a scene from the Bible. Each painting you finish reveals a passage of Scripture."),
+                                    .p("Trade a few minutes of scrolling for a quiet moment with God. Piece together scenes from the Bible. Completing the puzzle reveals the Scripture behind the painting."),
                                     .div(
                                         .class("app-actions"),
                                         .a(
                                             .class("button"),
                                             .href(piecesOfLightURL),
                                             .target(.blank),
-                                            .text("Preview Pieces of Light ↗")
+                                            .text("Join the launch list ↗")
                                         )
                                     )
                                 )
@@ -193,18 +193,18 @@ extension Theme where Site == JZDPublish {
                                 .div(
                                     .class("noah-screens"),
                                     .img(
-                                        .src("/images/apps/noah-forecast.jpg"),
-                                        .width(368),
-                                        .height(800),
-                                        .alt("Noah Weather forecast screen"),
+                                        .src("/images/apps/noah-forecast.webp"),
+                                        .width(550),
+                                        .height(1195),
+                                        .alt("Noah Weather showing the hourly forecast for Wisconsin Rapids and a verse from John 8:12."),
                                         .attribute(named: "loading", value: "lazy"),
                                         .attribute(named: "decoding", value: "async")
                                     ),
                                     .img(
-                                        .src("/images/apps/noah-radar.jpg"),
-                                        .width(368),
-                                        .height(800),
-                                        .alt("Noah Weather radar screen"),
+                                        .src("/images/apps/noah-radar.webp"),
+                                        .width(550),
+                                        .height(1195),
+                                        .alt("Noah Weather radar showing rain across Florida near Orlando."),
                                         .attribute(named: "loading", value: "lazy"),
                                         .attribute(named: "decoding", value: "async")
                                     )
