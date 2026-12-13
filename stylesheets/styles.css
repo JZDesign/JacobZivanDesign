@@ -186,17 +186,18 @@ header nav a.selected {
 
 .home-hero-art {
   align-items: center;
-  background: var(--blue);
+  background: #100d0a url("/images/apps/pieces-of-light-fragments.webp") right center / cover no-repeat;
   display: flex;
   justify-content: center;
   min-height: 620px;
+  outline-offset: -4px;
   overflow: hidden;
   padding: 72px;
 }
 
 .home-hero-art img {
   border-radius: 23%;
-  box-shadow: var(--shadow);
+  box-shadow: 0 24px 70px #0009, 0 0 0 1px #f6cc8040;
   height: min(420px, 34vw);
   object-fit: cover;
   width: min(420px, 34vw);
@@ -285,6 +286,51 @@ header nav a.selected {
 
 .text-link-light {
   color: var(--white);
+}
+
+.app-feature-light {
+  align-items: center;
+  background: #100d0a;
+  color: #fff8e6;
+  display: grid;
+  gap: clamp(32px, 6vw, 92px);
+  grid-template-columns: minmax(0, 500px) minmax(0, 580px);
+  justify-content: center;
+  padding-block: 0;
+}
+
+/* Show the puzzle half of the trailer still, with the title rendered as text. */
+.light-puzzle {
+  aspect-ratio: 0.85;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 90%, transparent),
+              linear-gradient(transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+  object-fit: cover;
+  object-position: left;
+  width: 100%;
+}
+
+.app-feature-light .app-copy {
+  padding-block: 54px;
+}
+
+.light-status {
+  color: #f0c57a;
+  display: block;
+  font: 700 0.85rem "JetBrains Mono", monospace;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.app-feature-light h3 {
+  font: 400 clamp(2.7rem, 5.6vw, 5.2rem)/1.05 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.app-feature-light .button {
+  background: #f0c57a;
+  color: var(--ink);
 }
 
 .app-feature-noah {
@@ -626,7 +672,7 @@ tbody tr:nth-child(odd) {
 
   .home-hero-art {
     min-height: 390px;
-    padding: 54px;
+    padding: 54px 12vw;
   }
 
   .home-hero-art img {
@@ -642,11 +688,26 @@ tbody tr:nth-child(odd) {
     padding: 62px 24px;
   }
 
+  .app-feature-light,
   .app-feature-whoya,
   .app-feature-noah {
     display: flex;
     flex-direction: column;
     gap: 38px;
+  }
+
+  .app-feature-light {
+    gap: 16px;
+    padding-top: 24px;
+    text-align: center;
+  }
+
+  .light-puzzle {
+    max-width: 320px;
+  }
+
+  .app-feature-light .app-copy {
+    padding-block: 0;
   }
 
   .app-feature-whoya .app-art {
